@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import words from './wordlist.json';
 import HangmanWord from './HangmanWord';
 import Keyboard from './Keyboard/Keyboard';
@@ -9,7 +9,25 @@ const App = () => {
     return words[Math.floor(Math.random() * words.length)]
   })
   const [guessedLetters, setGuessedLetters] = useState<string[]>([])
-  console.log(wordToGuess)
+  const inCorrectLetters = guessedLetters.filter(letter => !wordToGuess.includes(letter))
+
+  const addGuessedLetter = (letter: string) => {
+    if (guessedLetters.includes(letter)) return 
+    setGuessedLetters(currentLetters => [...currentLetters, letter])
+  }
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      const key = e.key
+      if (!key.match(/^[a-z]$/)) return
+      e.preventDefault()
+      addGuessedLetter(key)
+    }
+    document.addEventListener('keypress', handler)
+    return () => {
+      document.removeEventListener('keypress', handler)
+    }
+  }, [])
+  
   return (
     <>
       <div style={{
@@ -26,8 +44,8 @@ const App = () => {
       }}>
         Lose Win
       </div>
-      <HangmanDrawing/>
-      <HangmanWord/>
+      <HangmanDrawing numberOfGuesses={inCorrectLetters.length}/>
+      <HangmanWord guessedLetters={guessedLetters} wordToGuess={wordToGuess}/>
       <div style={{alignSelf: 'stretch'}}>
       <Keyboard/>
       </div>

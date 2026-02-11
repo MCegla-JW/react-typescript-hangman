@@ -12,7 +12,7 @@
     color: black;
 }
 .btn.active{
-    background-color: hsl(143, 76%, 46%);
+    background-color: hsl(85, 76%, 46%);
     border-color:hsl(143, 76%, 46%) ;
     color: white;
 
@@ -20,8 +20,8 @@
 
 .btn.inactive{
     opacity: .3;
-     background-color: hsl(352, 87%, 48%);
-    border-color:hsl(352, 87%, 48%) ;
+     background-color: hsl(353, 4%, 40%);
+    border-color:hsl(351, 9%, 47%) ;
     color: white;
 }
 
