@@ -29,11 +29,20 @@ const Keys = [
   "z",
 ]
 
-const Keyboard = () => {
+type KeyboardProps = {
+    activeLetters: string[]
+    disabled: boolean,
+    inactiveLetters: string[]
+    addGuessedLetter: (letter: string) => void
+}
+
+const Keyboard = ({activeLetters, disabled = false, inactiveLetters, addGuessedLetter}: KeyboardProps) => {
     return (
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(75px, 1fr)', gap: '.5rem' }}>
         {Keys.map(key => {
-            return <button className={`${styles.btn}`} key={key}>{key}</button>
+            const isActive = activeLetters.includes(key)
+            const isInactive = inactiveLetters.includes(key)
+            return <button onClick={() => addGuessedLetter(key)} className={`${styles.btn} ${isActive ? styles.active : ""} ${isInactive ? styles.inactive : ""}`} disabled={isInactive || isActive || disabled} key={key}>{key}</button>
         })}
         </div>
     )
